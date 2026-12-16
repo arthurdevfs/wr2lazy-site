@@ -56,8 +56,8 @@ h1{font:900 clamp(2.6rem,10vw,7rem)/1 var(--display);letter-spacing:-.03em}
 .card{display:flex;flex-direction:column;background:var(--surface);color:var(--on-surface);border-radius:1.25rem;overflow:hidden;text-decoration:none;
   box-shadow:0 8px 0 var(--shadow);transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 0 var(--shadow)}
-.card .pic{position:relative;aspect-ratio:1}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .pic{position:relative;aspect-ratio:1;overflow:hidden}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .card .ic{position:absolute;right:.75rem;bottom:.75rem;width:3.2rem;height:3.2rem;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
 .card .ic svg{width:1.6rem;height:1.6rem}
 .card .txt{padding:1.1rem 1.25rem 1.4rem}
