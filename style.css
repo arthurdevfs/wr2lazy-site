@@ -1,0 +1,119 @@
+/* ============================================================
+   COLORS: Midnight theme. Change a color by editing one line below.
+     --bg         page background
+     --text       text on the background
+     --surface    cards, active menu button, price tag
+     --on-surface text on the surface
+     --accent     highlights on the surface (titles, play button, price)
+     --on-accent  text/icons on top of the accent
+     --pop        logo + link underline, sits on the background
+     --tint       light tone (cover background, button hover)
+     --shadow     the flat shadow under cards and discs
+
+   Color theory: dark indigo base (hue 245). Amber (hue 40) and pink (hue 340)
+   are a warm analogous pair that contrasts with the cool base.
+   ============================================================ */
+:root{
+  color-scheme:dark;
+  --bg:#161236; --text:#ece9ff; --surface:#2b2468; --on-surface:#ece9ff;
+  --accent:#ffb020; --on-accent:#161236; --pop:#ff6b9d; --tint:#ece9ff; --shadow:rgba(0,0,0,.45);
+
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --marker:"Permanent Marker","Brush Script MT",cursive;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1.05rem/1.6 var(--body);min-height:100vh;transition:background .3s,color .3s}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+
+/* NAV */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem clamp(1rem,5vw,3rem);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{display:inline-block;font:400 2.2rem/1 var(--marker);color:var(--pop);text-shadow:3px 3px 0 var(--surface);text-decoration:none;transform:rotate(-3deg)}
+.nav ul{display:flex;gap:.5rem;list-style:none;padding:0}
+.nav a.link{display:block;padding:.45rem 1rem;border-radius:99px;text-decoration:none;font-weight:700}
+.nav a.link.on{background:var(--surface);color:var(--accent)}
+
+/* PAGE SLIDER: both pages sit side by side; the track slides horizontally */
+main{overflow-x:clip}
+.track{display:flex;align-items:flex-start}
+.track.ready{transition:transform .55s cubic-bezier(.77,0,.18,1)}
+.track.to-catalog{transform:translateX(-100%)}
+.panel{flex:0 0 100%;min-width:0;padding:1rem clamp(1rem,5vw,3rem) 4rem}
+.wrap{max-width:1100px;margin:auto}
+.panel.off{height:0;overflow:hidden;padding-block:0}
+.moving .panel.off{height:auto;overflow:visible;padding-block:1rem 4rem}
+
+/* ABOUT */
+.hero{max-width:44rem;padding:1.5rem 0 2.5rem}
+h1{font:900 clamp(2.6rem,10vw,7rem)/1 var(--display);letter-spacing:-.03em}
+.lead{font-size:1.25rem;max-width:36rem;margin-top:1.5rem}
+
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.card{display:flex;flex-direction:column;background:var(--surface);color:var(--on-surface);border-radius:1.25rem;overflow:hidden;text-decoration:none;
+  box-shadow:0 8px 0 var(--shadow);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 0 var(--shadow)}
+.card .pic{position:relative;aspect-ratio:1}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .ic{position:absolute;right:.75rem;bottom:.75rem;width:3.2rem;height:3.2rem;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
+.card .ic svg{width:1.6rem;height:1.6rem}
+.card .txt{padding:1.1rem 1.25rem 1.4rem}
+.card h3{font:900 1.3rem/1.1 var(--display);color:var(--accent);margin-bottom:.4rem}
+.card p{font-size:1rem}
+
+/* DISC (catalog): round cover image + play/pause button in the center */
+.disc{position:relative;width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 10px 0 var(--shadow);transition:scale .25s}
+.cover{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--surface);background:var(--tint);
+  animation:spin 8s linear infinite;animation-play-state:paused}   /* remove this line to stop the spinning */
+.playing .cover{animation-play-state:running}
+.icon{position:absolute;top:50%;left:50%;width:26%;min-width:44px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:var(--accent);color:var(--on-accent);border:3px solid var(--surface);display:grid;place-items:center;transition:background .2s}
+.icon svg{width:50%;height:50%}
+.icon .i-pause{display:none}
+.playing .icon .i-play{display:none}
+.playing .icon .i-pause{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* VOLUME BAR */
+.volume{display:flex;align-items:center;gap:.75rem;flex:0 1 17rem;--fill:100%}
+.vol-btn{all:unset;cursor:pointer;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%}
+.vol-btn svg{width:1.5rem;height:1.5rem}
+.vol-btn:hover{color:var(--pop)}
+.vol-btn:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.vol-btn .i-mute{display:none}
+.volume.muted .i-wave{display:none}
+.volume.muted .i-mute{display:inline}
+#vol{flex:1;min-width:0;height:1.5rem;margin:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+#vol::-webkit-slider-runnable-track{height:.4rem;border-radius:99px;background:linear-gradient(to right,var(--pop) var(--fill),var(--surface) var(--fill))}
+#vol::-moz-range-track{height:.4rem;border-radius:99px;background:linear-gradient(to right,var(--pop) var(--fill),var(--surface) var(--fill))}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;width:1rem;height:1rem;margin-top:-.3rem;border-radius:50%;background:var(--tint);border:0;opacity:0;transition:opacity .15s}
+#vol::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;background:var(--tint);border:0;opacity:0;transition:opacity .15s}
+#vol:hover::-webkit-slider-thumb,#vol:focus-visible::-webkit-slider-thumb,#vol:active::-webkit-slider-thumb{opacity:1}
+#vol:hover::-moz-range-thumb,#vol:focus-visible::-moz-range-thumb,#vol:active::-moz-range-thumb{opacity:1}
+@media (hover:none){#vol::-webkit-slider-thumb{opacity:1}#vol::-moz-range-thumb{opacity:1}}
+#vol:focus-visible{outline:3px solid var(--pop);outline-offset:4px;border-radius:99px}
+#volOut{min-width:2.4ch;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* CATALOG */
+.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem 2rem;padding:2rem 0 1.5rem}
+h2{font:900 clamp(2rem,5vw,3.2rem)/1.05 var(--display);letter-spacing:-.02em}
+.head p{margin-top:.75rem;max-width:34rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2rem 1.5rem;list-style:none;padding:0}
+.head p a{font-weight:700;text-decoration-color:var(--pop);text-decoration-thickness:3px;text-underline-offset:3px}
+.head .fine{margin-top:.25rem;font-size:.9rem;opacity:.8}
+.rec{text-align:center}
+.disc-btn{all:unset;display:block;width:100%;cursor:pointer;border-radius:50%}
+.disc-btn:focus-visible{outline:3px solid var(--pop);outline-offset:6px}
+.disc-btn:hover .disc{scale:1.04}
+.disc-btn:hover .icon{background:var(--tint)}
+.rec strong{display:block;margin-top:1.2rem;font:700 1.05rem var(--display)}
+.rec small{display:block;opacity:.85}
+.rec .row{display:flex;justify-content:center;align-items:center;gap:.7rem;margin-top:.5rem;font-weight:500}
+.rec .price{background:var(--surface);color:var(--accent);font-weight:700;padding:.1rem .8rem;border-radius:99px}
+.toast{position:fixed;left:50%;bottom:4.5rem;transform:translateX(-50%);background:var(--surface);color:var(--on-surface);padding:.7rem 1.2rem;border-radius:12px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+@media (max-width:520px){.links{grid-template-columns:1fr 1fr;gap:1rem}.card h3{font-size:1rem}.card .txt{padding:.8rem}.card p{font-size:.9rem}.card .ic{width:2.6rem;height:2.6rem}}
+@media (prefers-reduced-motion:reduce){.cover{animation:none!important}*{transition:none!important}}
