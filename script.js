@@ -25,48 +25,88 @@ const BEATS = [
     by:    "@prod_wr",
     bpm:   132,
     price: 15,
-    image: "images/beat-images/always-an-easy-lover.jpg",
-    audio: "audio/always-an-easy-lover.mp3",
+    image: "images/beat-images/always-an-easy-lover-132.jpg",
+    audio: "audio/always-an-easy-lover-132.mp3",
   },
   {                                  // disco 2
     title: "the one piece is real",
     by:    "@prod_wr x @yvngonce_",
     bpm:   150,
     price: 20,
-    image: "images/beat-images/the-one-piece-is-real-@yvngonce_.jpg",
-    audio: "audio/the-one-piece-is-real-@yvngonce_.mp3",
+    image: "images/beat-images/the-one-piece-is-real-@yvngonce_-150.jpg",
+    audio: "audio/the-one-piece-is-real-@yvngonce_-150.mp3",
   },
   {                                  // disco 3
     title: "ta tun da",
     by:    "@prod_wr",
     bpm:   140,
     price: 10,
-    image: "images/beat-images/ta-tun-da.jpg",
-    audio: "audio/ta-tun-da.mp3",
+    image: "images/beat-images/ta-tun-da-140.jpg",
+    audio: "audio/ta-tun-da-140.mp3",
   },
-    {                                  // disco 3
+    {                                  // disco 4
     title: "drunk in luv is tuff",
     by:    "@prod_wr",
     bpm:   147,
     price: 10,
-    image: "images/beat-images/drunk-in-luv-is-tuff.jpg",
-    audio: "audio/drunk-in-luv-is-tuff.mp3",
+    image: "images/beat-images/drunk-in-luv-is-tuff-147.jpg",
+    audio: "audio/drunk-in-luv-is-tuff-147.mp3",
   },
   {
     title: "step verification",
     by:    "@prod_wr x @yvngonce_",
     bpm:   143,
     price: 20,
-    image: "images/beat-images/step-verification-@yvngonce_.jpg",
-    audio: "audio/step-verification-@yvngonce_.mp3",
+    image: "images/beat-images/step-verification-@yvngonce_-143.jpg",
+    audio: "audio/step-verification-@yvngonce_-143.mp3",
   },
     {
     title: "gamma",
     by:    "@prod_wr x @yvngonce_",
     bpm:   155,
     price: 20,
-    image: "images/beat-images/gamma-n-beta-@yvngonce_.jpg",
-    audio: "audio/gamma-n-beta-@yvngonce_.mp3",
+    image: "images/beat-images/gamma-n-beta-@yvngonce_-155.jpg",
+    audio: "audio/gamma-n-beta-@yvngonce_-155.mp3",
+  },
+    {
+    title: "name your creature",
+    by:    "@prod_wr x @yvngonce_ x @prod.tenzer",
+    bpm:   157,
+    price: 20,
+    image: "images/beat-images/name-your-creature-@yvngonce_-@prod.tenzer-157.jpg",
+    audio: "audio/name-your-creature-@yvngonce_-@prod.tenzer-157.mp3",
+  },
+    {
+    title: "forever eardrum dawg",
+    by:    "@prod_wr x @yvngonce_",
+    bpm:   136,
+    price: 20,
+    image: "images/beat-images/forever-eardrum-dawg-@yvngonce_-136.jpg",
+    audio: "audio/forever-eardrum-dawg-@yvngonce_-136.mp3",
+  },
+   {
+    title: "i dont see the diff",
+    by:    "@prod_wr x @yvngonce_",
+    bpm:   148,
+    price: 20,
+    image: "images/beat-images/i-dont-see-the-diff-@yvngonce_-148.jpg",
+    audio: "audio/i-dont-see-the-diff-@yvngonce_-148.mp3",
+  },
+   {
+    title: "you a bum",
+    by:    "@prod_wr x @yvngonce_",
+    bpm:   160,
+    price: 20,
+    image: "images/beat-images/you-a-bum-@yvngonce_-160.jpg",
+    audio: "audio/you-a-bum-@yvngonce_-160.mp3",
+  },
+   {
+    title: "look out fy",
+    by:    "@prod_wr",
+    bpm:   151,
+    price: 15,
+    image: "images/beat-images/look-out-fy-151.jpg",
+    audio: "audio/look-out-fy-151.mp3",
   },
 ];
 
@@ -193,7 +233,7 @@ function toggle(i){
 }
 
 /* ---------- Demo loop (only used when "audio" is empty): clap on the 4 ---------- */
-let ctx, timer;
+let ctx, timer, demoLimit;
 
 function noise(t, dur, type, freq, vol){
   const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
@@ -236,4 +276,4 @@ function demoStart(){
   }, step * 1000);
 }
 
-function demoStop(){ clearInterval(timer); }
+function demoStop(){ clearInterval(timer); clearTimeout(demoLimit); }

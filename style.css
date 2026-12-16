@@ -18,6 +18,7 @@
   --bg:#161236; --text:#ece9ff; --surface:#2b2468; --on-surface:#ece9ff;
   --accent:#ffb020; --on-accent:#161236; --pop:#ff6b9d; --tint:#ece9ff; --shadow:rgba(0,0,0,.45);
 
+  --play-bg:#fff; --play-fg:#000;   /* play/pause button: white with black icon */
   --display:"Unbounded","Arial Black",system-ui,sans-serif;
   --marker:"Permanent Marker","Brush Script MT",cursive;
   --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -64,12 +65,12 @@ h1{font:900 clamp(2.6rem,10vw,7rem)/1 var(--display);letter-spacing:-.03em}
 .card p{font-size:1rem}
 
 /* DISC (catalog): round cover image + play/pause button in the center */
-.disc{position:relative;width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 10px 0 var(--shadow);transition:scale .25s}
-.cover{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--surface);background:var(--tint);
+.disc{display:block;position:relative;width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 10px 0 var(--shadow);transition:scale .25s}
+.cover{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center;border:4px solid var(--surface);background:var(--tint);
   animation:spin 8s linear infinite;animation-play-state:paused}   /* remove this line to stop the spinning */
 .playing .cover{animation-play-state:running}
 .icon{position:absolute;top:50%;left:50%;width:26%;min-width:44px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
-  background:var(--accent);color:var(--on-accent);border:3px solid var(--surface);display:grid;place-items:center;transition:background .2s}
+  background:var(--play-bg);color:var(--play-fg);border:3px solid var(--play-fg);display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
 .icon svg{width:50%;height:50%}
 .icon .i-pause{display:none}
 .playing .icon .i-play{display:none}
@@ -107,7 +108,7 @@ h2{font:900 clamp(2rem,5vw,3.2rem)/1.05 var(--display);letter-spacing:-.02em}
 .disc-btn{all:unset;display:block;width:100%;cursor:pointer;border-radius:50%}
 .disc-btn:focus-visible{outline:3px solid var(--pop);outline-offset:6px}
 .disc-btn:hover .disc{scale:1.04}
-.disc-btn:hover .icon{background:var(--tint)}
+.disc-btn:hover .icon{background:var(--play-fg);color:var(--play-bg);border-color:var(--play-bg)}   /* hover: inverts to black */
 .rec strong{display:block;margin-top:1.2rem;font:700 1.05rem var(--display)}
 .rec small{display:block;opacity:.85}
 .rec .row{display:flex;justify-content:center;align-items:center;gap:.7rem;margin-top:.5rem;font-weight:500}
