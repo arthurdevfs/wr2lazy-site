@@ -60,6 +60,14 @@ const BEATS = [
     image: "images/beat-images/step-verification-@yvngonce_.jpg",
     audio: "audio/step-verification-@yvngonce_.mp3",
   },
+    {
+    title: "gamma",
+    by:    "@prod_wr x @yvngonce_",
+    bpm:   155,
+    price: 20,
+    image: "images/beat-images/gamma-n-beta-@yvngonce_.jpg",
+    audio: "audio/gamma-n-beta-@yvngonce_.mp3",
+  },
 ];
 
 /* ---------- Router: #about and #catalog, sliding horizontally ---------- */
