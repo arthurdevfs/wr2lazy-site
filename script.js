@@ -33,8 +33,8 @@ const BEATS = [
     by:    "@prod_wr x @yvngonce_",
     bpm:   150,
     price: 20,
-    image: "images/beat-images/the-one-piece-is-real.jpg",
-    audio: "audio/the-one-piece-is-real.mp3",
+    image: "images/beat-images/the-one-piece-is-real-@yvngonce_.jpg",
+    audio: "audio/the-one-piece-is-real-@yvngonce_.mp3",
   },
   {                                  // disco 3
     title: "ta tun da",
@@ -43,6 +43,22 @@ const BEATS = [
     price: 10,
     image: "images/beat-images/ta-tun-da.jpg",
     audio: "audio/ta-tun-da.mp3",
+  },
+    {                                  // disco 3
+    title: "drunk in luv is tuff",
+    by:    "@prod_wr",
+    bpm:   147,
+    price: 10,
+    image: "images/beat-images/drunk-in-luv-is-tuff.jpg",
+    audio: "audio/drunk-in-luv-is-tuff.mp3",
+  },
+  {
+    title: "step verification",
+    by:    "@prod_wr x @yvngonce_",
+    bpm:   143,
+    price: 20,
+    image: "images/beat-images/step-verification-@yvngonce_.jpg",
+    audio: "audio/step-verification-@yvngonce_.mp3",
   },
 ];
 
