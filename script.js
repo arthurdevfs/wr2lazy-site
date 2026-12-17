@@ -72,7 +72,7 @@ const BEATS = [
     title: "name your creature",
     by:    "@prod_wr x @yvngonce_ x @prod.tenzer",
     bpm:   157,
-    price: 20,
+    price: 30,
     image: "images/beat-images/name-your-creature-@yvngonce_-@prod.tenzer-157.jpg",
     audio: "audio/catalog-beats/name-your-creature-@yvngonce_-@prod.tenzer-157.mp3",
   },
