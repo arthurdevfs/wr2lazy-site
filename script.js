@@ -26,7 +26,7 @@ const BEATS = [
     bpm:   132,
     price: 15,
     image: "images/beat-images/always-an-easy-lover-132.jpg",
-    audio: "audio/always-an-easy-lover-132.mp3",
+    audio: "audio/catalog-beats/always-an-easy-lover-132.mp3",
   },
   {                                  // disco 2
     title: "the one piece is real",
@@ -34,7 +34,7 @@ const BEATS = [
     bpm:   150,
     price: 20,
     image: "images/beat-images/the-one-piece-is-real-@yvngonce_-150.jpg",
-    audio: "audio/the-one-piece-is-real-@yvngonce_-150.mp3",
+    audio: "audio/catalog-beats/the-one-piece-is-real-@yvngonce_-150.mp3",
   },
   {                                  // disco 3
     title: "ta tun da",
@@ -42,7 +42,7 @@ const BEATS = [
     bpm:   140,
     price: 10,
     image: "images/beat-images/ta-tun-da-140.jpg",
-    audio: "audio/ta-tun-da-140.mp3",
+    audio: "audio/catalog-beats/ta-tun-da-140.mp3",
   },
     {                                  // disco 4
     title: "drunk in luv is tuff",
@@ -50,7 +50,7 @@ const BEATS = [
     bpm:   147,
     price: 10,
     image: "images/beat-images/drunk-in-luv-is-tuff-147.jpg",
-    audio: "audio/drunk-in-luv-is-tuff-147.mp3",
+    audio: "audio/catalog-beats/drunk-in-luv-is-tuff-147.mp3",
   },
   {
     title: "step verification",
@@ -58,7 +58,7 @@ const BEATS = [
     bpm:   143,
     price: 20,
     image: "images/beat-images/step-verification-@yvngonce_-143.jpg",
-    audio: "audio/step-verification-@yvngonce_-143.mp3",
+    audio: "audio/catalog-beats/step-verification-@yvngonce_-143.mp3",
   },
     {
     title: "gamma",
@@ -66,7 +66,7 @@ const BEATS = [
     bpm:   155,
     price: 20,
     image: "images/beat-images/gamma-n-beta-@yvngonce_-155.jpg",
-    audio: "audio/gamma-n-beta-@yvngonce_-155.mp3",
+    audio: "audio/catalog-beats/gamma-n-beta-@yvngonce_-155.mp3",
   },
     {
     title: "name your creature",
@@ -74,7 +74,7 @@ const BEATS = [
     bpm:   157,
     price: 20,
     image: "images/beat-images/name-your-creature-@yvngonce_-@prod.tenzer-157.jpg",
-    audio: "audio/name-your-creature-@yvngonce_-@prod.tenzer-157.mp3",
+    audio: "audio/catalog-beats/name-your-creature-@yvngonce_-@prod.tenzer-157.mp3",
   },
     {
     title: "forever eardrum dawg",
@@ -82,7 +82,7 @@ const BEATS = [
     bpm:   136,
     price: 20,
     image: "images/beat-images/forever-eardrum-dawg-@yvngonce_-136.jpg",
-    audio: "audio/forever-eardrum-dawg-@yvngonce_-136.mp3",
+    audio: "audio/catalog-beats/forever-eardrum-dawg-@yvngonce_-136.mp3",
   },
    {
     title: "i dont see the diff",
@@ -90,7 +90,7 @@ const BEATS = [
     bpm:   148,
     price: 20,
     image: "images/beat-images/i-dont-see-the-diff-@yvngonce_-148.jpg",
-    audio: "audio/i-dont-see-the-diff-@yvngonce_-148.mp3",
+    audio: "audio/catalog-beats/i-dont-see-the-diff-@yvngonce_-148.mp3",
   },
    {
     title: "you a bum",
@@ -98,7 +98,7 @@ const BEATS = [
     bpm:   160,
     price: 20,
     image: "images/beat-images/you-a-bum-@yvngonce_-160.jpg",
-    audio: "audio/you-a-bum-@yvngonce_-160.mp3",
+    audio: "audio/catalog-beats/you-a-bum-@yvngonce_-160.mp3",
   },
    {
     title: "look out fy",
@@ -106,13 +106,48 @@ const BEATS = [
     bpm:   151,
     price: 15,
     image: "images/beat-images/look-out-fy-151.jpg",
-    audio: "audio/look-out-fy-151.mp3",
+    audio: "audio/catalog-beats/look-out-fy-151.mp3",
   },
 ];
 
-/* ---------- Catalog: builds one disc for each beat in BEATS ---------- */
-const DEFAULT_IMAGE = "images/beat-images/no-image.svg";   /* used when a beat has no image */
+/* ============================================================
+   FREE BEATS TRYOUT: os 3 beats grátis (mesma ideia da lista BEATS).
+
+   Campos de cada beat grátis:
+     title : nome do beat (aparece embaixo do disco)
+     by    : os @ de quem produziu
+     image : caminho da capa. Ex.: "images/free-beats-images/free-beat-1.jpg"
+     audio : caminho do mp3. Ex.: "audio/free-beat-1.mp3"
+             (é o mesmo arquivo que toca no disco e que o botão Download baixa)
+   ============================================================ */
+const FREE_BEATS = [
+  {                                  // free beat 1
+    title: "annoying fly",
+    by:    "@prod_wr",
+    image: "images/free-beats-images/annoying-fly-151-E♭minor.jpg",
+    audio: "audio/free-beats/annoying-fly-151-E♭minor.mp3",
+  },
+  {                                  // free beat 2
+    title: "greninja tuff",
+    by:    "@prod_wr",
+    image: "images/free-beats-images/greninja-tuff-158-Gminor-432hz(-32cents).jpg",
+    audio: "audio/free-beats/greninja-tuff-158-Gminor-432hz(-32cents).mp3",
+  },
+  {                                  // free beat 3
+    title: "ye yeahh",
+    by:    "@prod_wr",
+    image: "images/free-beats-images/ye-yeahh-132-D♭minor-432hz(-32cents).jpg",
+    audio: "audio/free-beats/ye-yeahh-132-D♭minor-432hz(-32cents).mp3",
+  },
+];
+
+/* One single list with all the beats, so only one disc plays at a time */
+const ALL_BEATS = [...BEATS, ...FREE_BEATS];
+
+/* ---------- Catalog: builds one disc for each beat in BEATS (and FREE_BEATS) ---------- */
+const DEFAULT_IMAGE = "images/free-beats-images/no-image.svg";   /* used when a beat has no image */
 const grid = document.getElementById("grid");
+const freeGrid = document.getElementById("freeGrid");
 const toastEl = document.getElementById("toast");
 const audio = new Audio();
 let current = -1;          /* index of the beat that is playing (-1 = none) */
@@ -147,6 +182,7 @@ volBtn.addEventListener("click", () => {
 setVolume(volume);
 
 const PLAY_ICON  = `<svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>`;
+const DOWNLOAD_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11l4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>`;
 const PAUSE_ICON = `<svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>`;
 
 function toast(msg){
@@ -156,11 +192,12 @@ function toast(msg){
   toast.t = setTimeout(() => toastEl.classList.remove("show"), 2600);
 }
 
-/* For each beat in the list, create a disc on the page */
-BEATS.forEach((beat, i) => {
+/* For each beat (catalog + free), create a disc on the page */
+ALL_BEATS.forEach((beat, i) => {
+  const free = i >= BEATS.length;                 /* the last ones in the list are the free beats */
   const li = document.createElement("li");
   li.className = "rec";
-  li.innerHTML = `<button class="disc-btn"><span class="disc"><img class="cover" alt=""><span class="icon">${PLAY_ICON}${PAUSE_ICON}</span></span></button><strong></strong><small class="by"></small><div class="row"><span class="bpm"></span><span class="price"></span></div>`;
+  li.innerHTML = `<button class="disc-btn"><span class="disc"><img class="cover" alt=""><span class="icon">${PLAY_ICON}${PAUSE_ICON}</span></span></button><strong></strong><small class="by"></small><div class="row"></div>`;
 
   const img = li.querySelector(".cover");
   img.src = beat.image || DEFAULT_IMAGE;                       /* no image set -> default */
@@ -168,11 +205,28 @@ BEATS.forEach((beat, i) => {
 
   li.querySelector("strong").textContent = beat.title;
   li.querySelector(".by").textContent = beat.by;
-  li.querySelector(".bpm").textContent = beat.bpm + " BPM";
-  li.querySelector(".price").textContent = "$" + beat.price;
   li.querySelector(".disc-btn").addEventListener("click", () => toggle(i));
 
-  grid.appendChild(li);
+  const row = li.querySelector(".row");
+  if (free){
+    /* free beat: Download button instead of BPM and price */
+    if (beat.audio){
+      const a = document.createElement("a");
+      a.className = "dl";
+      a.href = beat.audio;
+      a.download = beat.audio.split("/").pop();      /* name of the saved file */
+      a.setAttribute("aria-label", "Download " + beat.title);
+      a.innerHTML = DOWNLOAD_ICON + "<span>Download</span>";
+      row.appendChild(a);
+    }
+    freeGrid.appendChild(li);
+  } else {
+    row.innerHTML = `<span class="bpm"></span><span class="price"></span>`;
+    row.querySelector(".bpm").textContent = beat.bpm + " BPM";
+    row.querySelector(".price").textContent = "$" + beat.price;
+    grid.appendChild(li);
+  }
+
   cards.push(li);
   setUI(i, false);
 });
@@ -181,7 +235,7 @@ function setUI(i, on){
   const li = cards[i];
   if (!li) return;
   li.classList.toggle("playing", on);
-  li.querySelector(".disc-btn").setAttribute("aria-label", (on ? "Pause " : "Play ") + BEATS[i].title);
+  li.querySelector(".disc-btn").setAttribute("aria-label", (on ? "Pause " : "Play ") + ALL_BEATS[i].title);
 }
 
 function stopAll(){
@@ -195,7 +249,7 @@ function stopAll(){
 function toggle(i){
   if (current === i) return stopAll();
   stopAll();
-  const beat = BEATS[i];
+  const beat = ALL_BEATS[i];
   current = i;
   setUI(i, true);
   if (beat.audio){
