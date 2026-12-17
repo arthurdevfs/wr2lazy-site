@@ -110,30 +110,6 @@ const BEATS = [
   },
 ];
 
-/* ---------- Router: #about and #catalog, sliding horizontally ---------- */
-const track = document.getElementById("track");
-const panels = { about: document.getElementById("page-about"), catalog: document.getElementById("page-catalog") };
-let firstRoute = true;
-
-function route(){
-  const p = location.hash === "#catalog" ? "catalog" : "about";
-  if (!firstRoute){
-    track.classList.add("moving");                 /* keep both pages visible while sliding */
-    clearTimeout(route.t);
-    route.t = setTimeout(() => track.classList.remove("moving"), 600);
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
-  track.classList.toggle("to-catalog", p === "catalog");
-  for (const [name, el] of Object.entries(panels)){
-    const off = name !== p;
-    el.inert = off;                                /* hidden page can't be focused */
-    el.classList.toggle("off", off);
-  }
-  document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === p));
-  if (firstRoute){ firstRoute = false; setTimeout(() => track.classList.add("ready"), 50); }  /* no animation on first load */
-}
-addEventListener("hashchange", route); route();
-
 /* ---------- Catalog: builds one disc for each beat in BEATS ---------- */
 const DEFAULT_IMAGE = "images/beat-images/no-image.svg";   /* used when a beat has no image */
 const grid = document.getElementById("grid");

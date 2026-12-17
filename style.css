@@ -30,27 +30,19 @@ body{background:var(--bg);color:var(--text);font:400 1.05rem/1.6 var(--body);min
 a{color:inherit}
 :focus-visible{outline:3px solid var(--pop);outline-offset:3px}
 
-/* NAV */
-.nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem clamp(1rem,5vw,3rem);position:sticky;top:0;background:var(--bg);z-index:5}
-.logo{display:inline-block;font:400 2.2rem/1 var(--marker);color:var(--pop);text-shadow:3px 3px 0 var(--surface);text-decoration:none;transform:rotate(-3deg)}
-.nav ul{display:flex;gap:.5rem;list-style:none;padding:0}
-.nav a.link{display:block;padding:.45rem 1rem;border-radius:99px;text-decoration:none;font-weight:700}
-.nav a.link.on{background:var(--surface);color:var(--accent)}
+/* TOP: centered logo */
+.top{display:flex;justify-content:center;padding:1.4rem 1rem .5rem}
+.logo{display:inline-block;font:400 2.6rem/1 var(--marker);color:var(--pop);text-shadow:3px 3px 0 var(--surface);text-decoration:none;transform:rotate(-3deg)}
 
-/* PAGE SLIDER: both pages sit side by side; the track slides horizontally */
-main{overflow-x:clip}
-.track{display:flex;align-items:flex-start}
-.track.ready{transition:transform .55s cubic-bezier(.77,0,.18,1)}
-.track.to-catalog{transform:translateX(-100%)}
-.panel{flex:0 0 100%;min-width:0;padding:1rem clamp(1rem,5vw,3rem) 4rem}
-.wrap{max-width:1100px;margin:auto}
-.panel.off{height:0;overflow:hidden;padding-block:0}
-.moving .panel.off{height:auto;overflow:visible;padding-block:1rem 4rem}
+/* SINGLE PAGE: About first, Beat catalog below */
+main{max-width:1100px;margin:auto;padding:1rem clamp(1rem,5vw,3rem) 5rem}
+section + section{margin-top:5rem}
 
 /* ABOUT */
-.hero{max-width:44rem;padding:1.5rem 0 2.5rem}
+.hero{padding:1.5rem 0 2.5rem}
 h1{font:900 clamp(2.6rem,10vw,7rem)/1 var(--display);letter-spacing:-.03em}
-.lead{font-size:1.25rem;max-width:36rem;margin-top:1.5rem}
+.lead{margin-top:1.5rem;font-size:clamp(.95rem,2.3vw,1.25rem)}
+@media (min-width:640px){.lead{white-space:nowrap}}   /* one single line on tablets and computers */
 
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
 .card{display:flex;flex-direction:column;background:var(--surface);color:var(--on-surface);border-radius:1.25rem;overflow:hidden;text-decoration:none;
@@ -98,13 +90,12 @@ h1{font:900 clamp(2.6rem,10vw,7rem)/1 var(--display);letter-spacing:-.03em}
 #volOut{min-width:2.4ch;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
 
 /* CATALOG */
-.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem 2rem;padding:2rem 0 1.5rem}
+.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem 2rem;padding:0 0 1.5rem}
 h2{font:900 clamp(2rem,5vw,3.2rem)/1.05 var(--display);letter-spacing:-.02em}
-.head p{margin-top:.75rem;max-width:34rem}
+.head p{margin-top:.6rem;max-width:44rem}   /* all 3 lines: same size and color */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2rem 1.5rem;list-style:none;padding:0}
 .head p a{font-weight:700;text-decoration-color:var(--pop);text-decoration-thickness:3px;text-underline-offset:3px}
-.head .fine{margin-top:.25rem;font-size:.9rem;opacity:.8}
-.rec{text-align:center}
+.rec{text-align:center;min-width:0}
 .disc-btn{all:unset;display:block;width:100%;cursor:pointer;border-radius:50%}
 .disc-btn:focus-visible{outline:3px solid var(--pop);outline-offset:6px}
 .disc-btn:hover .disc{scale:1.04}
@@ -116,5 +107,13 @@ h2{font:900 clamp(2rem,5vw,3.2rem)/1.05 var(--display);letter-spacing:-.02em}
 .toast{position:fixed;left:50%;bottom:4.5rem;transform:translateX(-50%);background:var(--surface);color:var(--on-surface);padding:.7rem 1.2rem;border-radius:12px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
 
-@media (max-width:520px){.links{grid-template-columns:1fr 1fr;gap:1rem}.card h3{font-size:1rem}.card .txt{padding:.8rem}.card p{font-size:.9rem}.card .ic{width:2.6rem;height:2.6rem}}
+@media (max-width:520px){
+  .links{grid-template-columns:1fr 1fr;gap:1rem}
+  .card h3{font-size:1rem}.card .txt{padding:.8rem}.card p{font-size:.9rem}.card .ic{width:2.6rem;height:2.6rem}
+  /* beats: always at least 2 columns on phones */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 1rem}
+  .rec strong{font-size:.9rem;margin-top:.9rem}
+  .rec small{font-size:.8rem;overflow-wrap:anywhere}
+  .rec .row{flex-wrap:wrap;gap:.3rem .5rem;font-size:.9rem}
+}
 @media (prefers-reduced-motion:reduce){.cover{animation:none!important}*{transition:none!important}}
