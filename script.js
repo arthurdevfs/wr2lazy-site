@@ -440,7 +440,7 @@ const BEATS = [
     title: "pull to my block",
     by:    "@prod_wr",
     bpm:   137,
-    price: 10,
+    price: 15,
     image: "images/beat-images/pull-to-my-block-137.jpg",
     audio: "audio/catalog-beats/pull-to-my-block-137.mp3",
   },
